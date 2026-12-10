@@ -1,46 +1,32 @@
 
 <x-layout title="Products - BlogWebsite">
 
-    <h2 class="mb-4">Our Products</h2>
+    <h2 class="mb-4">Products</h2>
 
-    <div class="row">
+    <table class="table table-bordered table-striped">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Product Name</th>
+                <th>Price</th>
+                <th>Category</th>
+            </tr>
+        </thead>
 
-        @forelse($products as $product)
-
-            <div class="col-md-3 mb-4">
-
-                <div class="card shadow-sm h-100">
-
-                    <div class="card-body">
-
-                        <h5 class="card-title">
-                            {{ $product['name'] }}
-                        </h5>
-
-                        <p class="card-text">
-                            {{ $product['description'] }}
-                        </p>
-
-                        <h6 class="text-success">
-                            ₹{{ $product['price'] }}
-                        </h6>
-
-                    </div>
-
-                </div>
-
-            </div>
-
-        @empty
-
-            <div class="col-12">
-                <div class="alert alert-warning">
-                    No Products Available!
-                </div>
-            </div>
-
-        @endforelse
-
-    </div>
+        <tbody>
+            @forelse($products as $product)
+                <tr>
+                    <td>{{ $product->id }}</td>
+                    <td>{{ $product->name }}</td>
+                    <td>₹{{ $product->price }}</td>
+                    <td>{{ $product->category_name }}</td>
+                </tr>
+            @empty
+                <tr>
+                    <td colspan="4">No products found.</td>
+                </tr>
+            @endforelse
+        </tbody>
+    </table>
 
 </x-layout>

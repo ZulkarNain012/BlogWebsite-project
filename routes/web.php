@@ -19,7 +19,8 @@ Route::post('/contact', [ContactController::class, 'store'])->name('contact.stor
 
 Route::get('/products', [ProductController::class, 'index'])->name('products.index');
 
-
+Route::get('/category-count', [ProductController::class, 'categoryCount'])->name('products.categoryCount');
+Route::get('/price-filter', [ProductController::class, 'filterByPrice'])->name('products.priceFilter');
 
 // Route::get('/contact',function(){
 //     return 'this is our contact page';

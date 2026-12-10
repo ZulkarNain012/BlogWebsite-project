@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 
 class ProductController extends Controller
 {
@@ -11,31 +12,48 @@ class ProductController extends Controller
         return "Product ID: " . $id;
     }
 
-        public function index()
-        {
-            $products = [
-                [
-                    'name' => 'Laravel Course',
-                    'description' => 'Learn Laravel from basics.',
-                    'price' => 999
-                ],
-                [
-                    'name' => 'PHP Course',
-                    'description' => 'Learn PHP programming.',
-                    'price' => 599
-                ],
-                [
-                    'name' => 'MySQL Course',
-                    'description' => 'Learn database management.',
-                    'price' => 499
-                ],
-                [
-                    'name' => 'React Course',
-                    'description' => 'Learn React development.',
-                    'price' => 1299
-                ]
-            ];
+    public function index()
+    {
+        $products = DB::table('products')
+            ->join('categories', 'products.category_id', '=', 'categories.id')
+            ->select(
+                'products.id',
+                'products.name',
+                'products.price',
+                'categories.name as category_name'
+            )
+            ->get();
 
-            return view('pages.products', compact('products'));
+        return view('pages.products', compact('products'));
+    }
+
+
+
+    public function categoryCount()
+    {
+        $categories = DB::table('categories')
+            ->leftJoin('products', 'categories.id', '=', 'products.category_id')
+            ->select(
+                'categories.name',
+                DB::raw('COUNT(products.id) as total_products')
+            )
+            ->groupBy('categories.id', 'categories.name')
+            ->get();
+
+        return view('pages.category-count', compact('categories'));
+    }
+
+
+
+        public function filterByPrice()
+        {
+            $products = DB::table('products')
+                ->whereBetween('price', [100, 500])
+                ->orderBy('price', 'asc')
+                ->get();
+
+            return view('pages.price-filter', compact('products'));
         }
+
+
 }

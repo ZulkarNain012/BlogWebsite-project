@@ -2,20 +2,12 @@
 
     <h1>Welcome to BlogWebsite</h1>
 
-    <x-alert
-        type="success"
-        message="Welcome! Your website is working."
-    />
-
-    <x-alert
-        type="warning"
-        message="Please check your details."
-    />
-
-    <x-alert
-        type="danger"
-        message="Something went wrong."
-    />
+        @if(session('success'))
+            <x-alert
+                type="success"
+                :message="session('success')"
+            />
+        @endif
 
     <div class="row mt-4">
 

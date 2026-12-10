@@ -1,22 +1,45 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\ProductController;
+use App\Http\Controllers\PostController;
 
 Route::get('/', function () {
     return view('welcome');
 });
-Route::get('/blog', function () {
-    return 'all posts';
-});
-Route::post('/post', function(){
-    return 'post created';
-});
-Route::post('/post/{id}', function(){
-    return 'post created';
-});
-Route::get('/contact',function(){
-    return 'this is our contact page';
-});
-Route::get('/dashboard', function () {
+Route::view('/', 'welcome');
+
+Route::view('/about', 'about');
+
+Route::view('/contact', 'contact');
+// Route::get('/contact',function(){
+//     return 'this is our contact page';
+// });
+
+// Route::get('/dashboard', function () {
+//     return 'Welcome to Dashboard';
+// })->name('dashboard');
+
+Route::get('products/{id}', [ProductController::class, 'show']);
+Route::resource('posts', PostController::class);
+
+Route::get('/adult', function () {
+    return 'Welcome! You are allowed.';
+})->middleware('checkage');
+
+
+Route::prefix('admin')->group(function () {
+
+    Route::get('/dashboard', function () {
     return 'Welcome to Dashboard';
-})->name('dashboard');
+    })->name('dashboard');
+
+    Route::post('/user', function(){
+    return 'user created';
+    });
+
+    Route::post('/setting', function(){
+    return 'setting route';
+    });
+
+});

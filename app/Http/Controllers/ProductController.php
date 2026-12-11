@@ -56,4 +56,13 @@ class ProductController extends Controller
         }
 
 
+        public function eloquentIndex()
+        {
+            $products = Product::with(['category', 'tags'])
+                ->paginate(10);
+
+            return view('pages.eloquent-products', compact('products'));
+        }
+
+
 }

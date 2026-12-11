@@ -22,6 +22,8 @@ Route::get('/products', [ProductController::class, 'index'])->name('products.ind
 Route::get('/category-count', [ProductController::class, 'categoryCount'])->name('products.categoryCount');
 Route::get('/price-filter', [ProductController::class, 'filterByPrice'])->name('products.priceFilter');
 
+Route::get('/eloquent-products', [ProductController::class, 'eloquentIndex'])->name('products.eloquent');
+
 // Route::get('/contact',function(){
 //     return 'this is our contact page';
 // });

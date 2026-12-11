@@ -4,28 +4,30 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
+use App\Models\Category;
+use App\Models\Product;
+use App\Http\Requests\StoreProductRequest;
+use App\Http\Requests\UpdateProductRequest;
+use Illuminate\Support\Facades\Storage;
 
 class ProductController extends Controller
 {
-    public function show($id)
-    {
-        return "Product ID: " . $id;
-    }
+   
 
-    public function index()
-    {
-        $products = DB::table('products')
-            ->join('categories', 'products.category_id', '=', 'categories.id')
-            ->select(
-                'products.id',
-                'products.name',
-                'products.price',
-                'categories.name as category_name'
-            )
-            ->get();
+    // public function index()
+    // {
+    //     $products = DB::table('products')
+    //         ->join('categories', 'products.category_id', '=', 'categories.id')
+    //         ->select(
+    //             'products.id',
+    //             'products.name',
+    //             'products.price',
+    //             'categories.name as category_name'
+    //         )
+    //         ->get();
 
-        return view('pages.products', compact('products'));
-    }
+    //     return view('pages.products', compact('products'));
+    // }
 
 
 
@@ -62,6 +64,129 @@ class ProductController extends Controller
                 ->paginate(10);
 
             return view('pages.eloquent-products', compact('products'));
+        }
+
+        public function create()
+        {
+            $product = new Product();
+            $categories = Category::all();
+
+            return view('products.create', compact('product', 'categories'));
+        }
+
+
+       
+            public function store(StoreProductRequest $request)
+            {
+                $validated = $request->validated();
+
+                if ($request->hasFile('image')) {
+
+                    $imagePath = $request->file('image')
+                        ->store('products', 'public');
+
+                    $validated['image'] = $imagePath;
+                }
+
+                Product::create($validated);
+
+                return redirect()->route('products.index')->with('success', 'Product created successfully!');
+            }
+
+
+        
+        public function index(Request $request)
+        {
+            $sort = $request->query('sort');
+
+            $sort = in_array($sort, ['asc', 'desc'], true)
+                ? $sort
+                : null;
+
+            $products = Product::with('category')
+
+                ->when($request->filled('search'), function ($query) use ($request) {
+
+                    $query->where(
+                        'name',
+                        'like',
+                        '%' . $request->search . '%'
+                    );
+
+                })
+
+                ->when($request->filled('category_id'), function ($query) use ($request) {
+
+                    $query->where('category_id', $request->category_id);
+
+                })
+
+                // Sort by price
+                ->when($sort, function ($query) use ($sort) {
+
+                    $query->orderBy('price', $sort);
+
+                }, function ($query) {
+
+                    $query->latest();
+
+                })
+
+                // Pagination
+                ->paginate(10)
+                ->withQueryString();
+
+            $categories = Category::all();
+
+            return view('products.index', compact('products', 'categories'));
+        }
+
+
+
+        public function show(Product $product)
+        {
+            return view('products.show', compact('product'));
+        }
+
+        public function edit(Product $product)
+        {
+            $categories = Category::all();
+
+            return view('products.edit', compact('product', 'categories'));
+        }
+
+        public function update(UpdateProductRequest $request, Product $product)
+        {
+            $validated = $request->validated();
+
+            if ($request->hasFile('image')) {
+
+                $newImage = $request->file('image')
+                    ->store('products', 'public');
+
+                if ($product->image) {
+                    Storage::disk('public')->delete($product->image);
+                }
+
+                $validated['image'] = $newImage;
+            }
+
+            $product->update($validated);
+
+            return redirect()->route('products.index')->with('success', 'Product updated successfully!');
+        }
+
+        public function destroy(Product $product)
+        {
+            // Delete product image from storage
+            if ($product->image) {
+                Storage::disk('public')->delete($product->image);
+            }
+
+            // Delete product from database
+            $product->delete();
+
+            return redirect()->route('products.index')->with('success', 'Product deleted successfully!');
         }
 
 

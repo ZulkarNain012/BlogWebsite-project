@@ -26,6 +26,7 @@ class Product extends Model
         'name',
         'description',
         'price',
-        'is_active'
+        'is_active',
+        'image'
     ];
 }

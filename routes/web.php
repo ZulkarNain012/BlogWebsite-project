@@ -17,7 +17,9 @@ Route::get('/contact', [ContactController::class, 'index'])->name('contact');
 
 Route::post('/contact', [ContactController::class, 'store'])->name('contact.store');
 
-Route::get('/products', [ProductController::class, 'index'])->name('products.index');
+// Route::get('/products', [ProductController::class, 'index'])->name('products.index');
+
+Route::resource('products', ProductController::class);
 
 Route::get('/category-count', [ProductController::class, 'categoryCount'])->name('products.categoryCount');
 Route::get('/price-filter', [ProductController::class, 'filterByPrice'])->name('products.priceFilter');

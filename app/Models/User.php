@@ -22,6 +22,11 @@ class User extends Authenticatable
      *
      * @return array<string, string>
      */
+
+    public function products()
+    {
+        return $this->hasMany(Product::class);
+    }
     protected function casts(): array
     {
         return [

@@ -8,11 +8,12 @@ use App\Models\Category;
 use App\Models\Product;
 use App\Http\Requests\StoreProductRequest;
 use App\Http\Requests\UpdateProductRequest;
+use Illuminate\Foundation\Auth\Access\AuthorizesRequests;
 use Illuminate\Support\Facades\Storage;
 
 class ProductController extends Controller
 {
-   
+    use AuthorizesRequests;
 
     // public function index()
     // {
@@ -76,22 +77,30 @@ class ProductController extends Controller
 
 
        
-            public function store(StoreProductRequest $request)
-            {
-                $validated = $request->validated();
+        public function store(StoreProductRequest $request)
+        {
 
-                if ($request->hasFile('image')) {
+            $this->authorize('create', Product::class);
+            
+            $validated = $request->validated();
 
-                    $imagePath = $request->file('image')
-                        ->store('products', 'public');
+            // Logged-in user ki ID assign karo
+            $validated['user_id'] = auth()->id();
 
-                    $validated['image'] = $imagePath;
-                }
+            if ($request->hasFile('image')) {
 
-                Product::create($validated);
+                $imagePath = $request->file('image')
+                    ->store('products', 'public');
 
-                return redirect()->route('products.index')->with('success', 'Product created successfully!');
+                $validated['image'] = $imagePath;
             }
+
+            Product::create($validated);
+
+            return redirect()->route('products.index')
+                ->with('success', 'Product created successfully!');
+        }
+
 
 
         
@@ -99,40 +108,27 @@ class ProductController extends Controller
         {
             $sort = $request->query('sort');
 
-            $sort = in_array($sort, ['asc', 'desc'], true)
-                ? $sort
-                : null;
+            $sort = in_array($sort, ['asc', 'desc'], true) ? $sort : null;
 
-            $products = Product::with('category')
+            $query = Product::with('category');
 
+            // Normal user can see only their own products
+            if (auth()->user()->role !== 'admin') {
+                $query->where('user_id', auth()->id());
+            }
+
+            $products = $query
                 ->when($request->filled('search'), function ($query) use ($request) {
-
-                    $query->where(
-                        'name',
-                        'like',
-                        '%' . $request->search . '%'
-                    );
-
+                    $query->where('name', 'like', '%' . $request->search . '%');
                 })
-
                 ->when($request->filled('category_id'), function ($query) use ($request) {
-
                     $query->where('category_id', $request->category_id);
-
                 })
-
-                // Sort by price
                 ->when($sort, function ($query) use ($sort) {
-
                     $query->orderBy('price', $sort);
-
                 }, function ($query) {
-
                     $query->latest();
-
                 })
-
-                // Pagination
                 ->paginate(10)
                 ->withQueryString();
 
@@ -142,14 +138,16 @@ class ProductController extends Controller
         }
 
 
-
         public function show(Product $product)
         {
+             $this->authorize('view', $product);
             return view('products.show', compact('product'));
         }
 
         public function edit(Product $product)
         {
+
+            $this->authorize('update', $product);
             $categories = Category::all();
 
             return view('products.edit', compact('product', 'categories'));
@@ -157,6 +155,8 @@ class ProductController extends Controller
 
         public function update(UpdateProductRequest $request, Product $product)
         {
+
+            $this->authorize('update', $product);
             $validated = $request->validated();
 
             if ($request->hasFile('image')) {
@@ -178,6 +178,9 @@ class ProductController extends Controller
 
         public function destroy(Product $product)
         {
+
+            $this->authorize('delete', $product);
+
             // Delete product image from storage
             if ($product->image) {
                 Storage::disk('public')->delete($product->image);

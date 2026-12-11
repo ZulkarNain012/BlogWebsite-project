@@ -309,44 +309,43 @@
 
                                         <div class="d-flex justify-content-center gap-2">
 
-                                            {{-- View --}}
-                                            <a href="{{ route('products.show', $product) }}"
-                                               class="btn btn-sm btn-outline-info"
-                                               title="View">
+                                            {{-- View button: show only when authorized --}}
+                                            @can('view', $product)
+                                                <a href="{{ route('products.show', $product) }}"
+                                                   class="btn btn-sm btn-outline-info"
+                                                   title="View">
+                                                    <i class="bi bi-eye"></i>
+                                                </a>
+                                            @endcan
 
-                                                <i class="bi bi-eye"></i>
+                                            {{-- Edit button: show only to product owner (or authorized admin) --}}
+                                            @can('update', $product)
+                                                <a href="{{ route('products.edit', $product) }}"
+                                                   class="btn btn-sm btn-outline-primary"
+                                                   title="Edit">
+                                                    <i class="bi bi-pencil"></i>
+                                                </a>
+                                            @endcan
 
-                                            </a>
-
-
-                                            {{-- Edit --}}
-                                            <a href="{{ route('products.edit', $product) }}"
-                                               class="btn btn-sm btn-outline-primary"
-                                               title="Edit">
-
-                                                <i class="bi bi-pencil"></i>
-
-                                            </a>
-
-
-                                            {{-- Delete --}}
-                                            <button type="button"
-                                                    class="btn btn-sm btn-danger"
-                                                    data-bs-toggle="modal"
-                                                    data-bs-target="#deleteModal{{ $product->id }}"
-                                                    title="Delete">
-
-                                                <i class="bi bi-trash"></i>
-
-                                            </button>
+                                            {{-- Delete button: show only when authorized --}}
+                                            @can('delete', $product)
+                                                <button type="button"
+                                                        class="btn btn-sm btn-danger"
+                                                        data-bs-toggle="modal"
+                                                        data-bs-target="#deleteModal{{ $product->id }}"
+                                                        title="Delete">
+                                                    <i class="bi bi-trash"></i>
+                                                </button>
+                                            @endcan
 
                                         </div>
 
-
-                                        {{-- Delete Modal Partial --}}
-                                        @include('products.partials.delete-modal', [
-                                            'product' => $product
-                                        ])
+                                        {{-- Render delete modal only when deletion is authorized --}}
+                                        @can('delete', $product)
+                                            @include('products.partials.delete-modal', [
+                                                'product' => $product
+                                            ])
+                                        @endcan
 
                                     </td>
 

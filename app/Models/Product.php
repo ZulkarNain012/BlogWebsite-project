@@ -21,12 +21,18 @@ class Product extends Model
         return $this->belongsToMany(Tag::class);
     }
 
+    public function user()
+    {
+        return $this->belongsTo(User::class);
+    }
+
     protected $fillable = [
         'category_id',
         'name',
         'description',
         'price',
         'is_active',
-        'image'
+        'image',
+        'user_id'
     ];
 }

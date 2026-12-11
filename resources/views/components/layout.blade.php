@@ -25,13 +25,16 @@
     </header> -->
 
     <!-- Navigation -->
-    <nav class="navbar navbar-expand-lg navbar-dark bg-secondary">
+
+    <nav class="navbar navbar-expand-lg navbar-dark bg-secondary shadow-sm">
         <div class="container">
 
+            <!-- Brand: Left Side -->
             <a class="navbar-brand fw-bold" href="{{ route('home') }}">
                 BlogWebsite
             </a>
 
+            <!-- Mobile Toggle -->
             <button class="navbar-toggler" type="button"
                     data-bs-toggle="collapse"
                     data-bs-target="#mainNavbar">
@@ -40,35 +43,84 @@
 
             <div class="collapse navbar-collapse" id="mainNavbar">
 
-                <ul class="navbar-nav ms-auto">
-
-                   <a href="{{ route('home') }}" class="nav-link {{ request()->routeIs('home') ? 'active fw-bold' : '' }}">
-                        Home
-                    </a>
+                <!-- Center Navigation -->
+                <ul class="navbar-nav mx-auto">
 
                     <li class="nav-item">
-                       <a href="{{ route('about') }}" class="nav-link {{ request()->routeIs('about') ? 'active fw-bold' : '' }}">
-                        About
-                    </a>    
+                        <a href="{{ route('home') }}"
+                        class="nav-link {{ request()->routeIs('home') ? 'active fw-bold' : '' }}">
+                            Home
+                        </a>
                     </li>
 
                     <li class="nav-item">
-                        <a href="{{ route('contact') }}"class="nav-link {{ request()->routeIs('contact') ? 'active fw-bold' : '' }}">
+                        <a href="{{ route('about') }}"
+                        class="nav-link {{ request()->routeIs('about') ? 'active fw-bold' : '' }}">
+                            About
+                        </a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a href="{{ route('contact') }}"
+                        class="nav-link {{ request()->routeIs('contact') ? 'active fw-bold' : '' }}">
                             Contact
                         </a>
                     </li>
 
                     <li class="nav-item">
-                        <a href="{{ route('products.index') }}"class="nav-link {{ request()->routeIs('products.*') ? 'active fw-bold' : '' }}">
-                        Products
-                    </a>
+                        <a href="{{ route('products.index') }}"
+                        class="nav-link {{ request()->routeIs('products.*') ? 'active fw-bold' : '' }}">
+                            Products
+                        </a>
                     </li>
 
                 </ul>
 
+                <!-- Authentication: Right Side -->
+               
+                <ul class="navbar-nav ms-auto">
+
+                    @guest
+                        <li class="nav-item">
+                            <a href="{{ route('login') }}"
+                            class="nav-link {{ request()->routeIs('login') ? 'active fw-bold' : '' }}">
+                                <i class="bi bi-box-arrow-in-right"></i> Login
+                            </a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a href="{{ route('register') }}"
+                            class="nav-link {{ request()->routeIs('register') ? 'active fw-bold' : '' }}">
+                                <i class="bi bi-person-plus"></i> Register
+                            </a>
+                        </li>
+                    @endguest
+
+                    @auth
+                        <li class="nav-item">
+                            <span class="nav-link">
+                                <i class="bi bi-person-circle"></i>
+                                {{ Auth::user()->name }}
+                            </span>
+                        </li>
+
+                        <li class="nav-item">
+                            <form action="{{ route('logout') }}" method="POST">
+                                @csrf
+                                <button type="submit" class="nav-link btn btn-link">
+                                    <i class="bi bi-box-arrow-right"></i> Logout
+                                </button>
+                            </form>
+                        </li>
+                    @endauth
+
+                </ul>
+
+
             </div>
         </div>
     </nav>
+
 
     <!-- Main Content -->
     <main class="container py-5">

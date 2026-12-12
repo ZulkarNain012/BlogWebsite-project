@@ -10,6 +10,7 @@ use App\Http\Requests\StoreProductRequest;
 use App\Http\Requests\UpdateProductRequest;
 use Illuminate\Foundation\Auth\Access\AuthorizesRequests;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Facades\Log; 
 
 class ProductController extends Controller
 {
@@ -81,7 +82,7 @@ class ProductController extends Controller
         {
 
             $this->authorize('create', Product::class);
-            
+
             $validated = $request->validated();
 
             // Logged-in user ki ID assign karo
@@ -104,19 +105,23 @@ class ProductController extends Controller
 
 
         
+       
         public function index(Request $request)
         {
             $sort = $request->query('sort');
 
             $sort = in_array($sort, ['asc', 'desc'], true) ? $sort : null;
 
+            // Start product query
             $query = Product::with('category');
 
             // Normal user can see only their own products
+            // Admin can see all products
             if (auth()->user()->role !== 'admin') {
                 $query->where('user_id', auth()->id());
             }
 
+            // Search, category filter and sorting
             $products = $query
                 ->when($request->filled('search'), function ($query) use ($request) {
                     $query->where('name', 'like', '%' . $request->search . '%');
@@ -132,10 +137,17 @@ class ProductController extends Controller
                 ->paginate(10)
                 ->withQueryString();
 
+            // Fetch categories
             $categories = Category::all();
+
+            // Return view according to user role
+            if (auth()->user()->role === 'admin') {
+                return view('dashboard.products.index', compact('products', 'categories'));
+            }
 
             return view('products.index', compact('products', 'categories'));
         }
+
 
 
         public function show(Product $product)
@@ -181,6 +193,11 @@ class ProductController extends Controller
 
             $this->authorize('delete', $product);
 
+
+            $productId = $product->id;
+            $productName = $product->name;
+            $deletedBy = auth()->id();
+
             // Delete product image from storage
             if ($product->image) {
                 Storage::disk('public')->delete($product->image);
@@ -188,6 +205,12 @@ class ProductController extends Controller
 
             // Delete product from database
             $product->delete();
+
+            Log::info('Product deleted successfully', [
+                'product_id' => $productId,
+                'product_name' => $productName,
+                'deleted_by' => $deletedBy,
+            ]);
 
             return redirect()->route('products.index')->with('success', 'Product deleted successfully!');
         }

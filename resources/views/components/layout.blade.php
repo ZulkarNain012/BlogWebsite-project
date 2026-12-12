@@ -15,7 +15,7 @@
     <link rel="stylesheet"href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
 </head>
 
-<body class="bg-light">
+<body class="bg-light d-flex flex-column min-vh-100">
 
     <!-- Header -->
     <!-- <header class="bg-dark text-white py-4">
@@ -64,13 +64,6 @@
                         <a href="{{ route('contact') }}"
                         class="nav-link {{ request()->routeIs('contact') ? 'active fw-bold' : '' }}">
                             Contact
-                        </a>
-                    </li>
-
-                    <li class="nav-item">
-                        <a href="{{ route('products.index') }}"
-                        class="nav-link {{ request()->routeIs('products.*') ? 'active fw-bold' : '' }}">
-                            Products
                         </a>
                     </li>
 
@@ -123,14 +116,14 @@
 
 
     <!-- Main Content -->
-    <main class="container py-5">
+    <main class="container py-5 flex-grow-1">
 
         {{ $slot }}
 
     </main>
 
     <!-- Footer -->
-    <footer class="bg-dark text-white text-center py-4 mt-5">
+    <footer class="bg-dark text-white text-center py-4 mt-auto">
         <div class="container">
             <p class="mb-0">
                 Copyright © 2026 BlogWebsite. All Rights Reserved.

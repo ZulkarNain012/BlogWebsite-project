@@ -6,6 +6,8 @@ use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use App\Http\Requests\LoginRequest;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\RateLimiter;
+use Illuminate\Support\Str;
 
 class LoginController extends Controller
 {
@@ -14,22 +16,47 @@ class LoginController extends Controller
         return view('auth.login');
     }
 
-
-
     public function store(LoginRequest $request)
     {
         $credentials = $request->validated();
 
+        // Unique key based on email and IP address
+        $key = Str::lower($request->input('email')) . '|' . $request->ip();
+
+        // Check whether login attempts limit is exceeded
+        if (RateLimiter::tooManyAttempts($key, 5)) {
+
+            $seconds = RateLimiter::availableIn($key);
+
+            return back()->withErrors([
+                'email' => "Too many login attempts. Try again in {$seconds} seconds."
+            ])->onlyInput('email');
+        }
+
+        // Attempt login
         if (Auth::attempt($credentials, $request->boolean('remember'))) {
+
+            // Clear failed attempts after successful login
+            RateLimiter::clear($key);
 
             $request->session()->regenerate();
 
-            return redirect()->intended(route('home'))->with('success', 'Login successful!');
+            if (auth()->user()->role === 'admin') {
+                return redirect()->route('admin.dashboard')
+                    ->with('success', 'Welcome Admin!');
+            }
+
+            return redirect()->route('home')
+                ->with('success', 'Login successful!');
         }
 
-        return back()->withErrors(['email' => 'Invalid email or password.',])->onlyInput('email');
+        // Count failed login attempt (60 seconds)
+        RateLimiter::hit($key, 60);
+
+        return back()->withErrors([
+            'email' => 'Invalid email or password.',
+        ])->onlyInput('email');
     }
-    
 
     public function destroy(Request $request)
     {

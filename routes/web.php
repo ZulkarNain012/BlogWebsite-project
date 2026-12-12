@@ -27,10 +27,15 @@ Route::middleware('guest')->group(function () {
 
     });
 
-Route::middleware('auth')->group(function () {
 
+
+Route::middleware(['auth', 'can:admin-access'])->group(function () {
+
+  Route::get('/admin/dashboard', function () {
+    return view('dashboard.index');
+})->middleware(['auth', 'can:admin-access'])
+  ->name('admin.dashboard');
     Route::resource('products', ProductController::class);
-
 });
 
 Route::view('/', 'pages.home')->name('home');
@@ -70,9 +75,6 @@ Route::get('/adult', function () {
 
 Route::prefix('admin')->group(function () {
 
-    Route::get('/dashboard', function () {
-    return 'Welcome to Dashboard';
-    })->name('dashboard');
 
     Route::post('/user', function(){
     return 'user created';

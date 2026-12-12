@@ -6,6 +6,8 @@ use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use App\Http\Requests\RegisterRequest;
 use App\Models\User;
+use App\Mail\WelcomeMail;
+use Illuminate\Support\Facades\Mail;
 
 class RegisterController extends Controller
 {
@@ -20,9 +22,11 @@ class RegisterController extends Controller
 
         $user = User::create($validated);
 
-     return redirect()->route('home')->with('success', 'Registration successful!');
+         Mail::to($user->email)->send(new WelcomeMail($user));
 
-        
+         return redirect()->route('home')->with('success', 'Registration successful!');
+
+   
         
 
     }

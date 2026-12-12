@@ -1,22 +1,38 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>404 - Page Not Found</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
-          rel="stylesheet">
-</head>
-<body class="bg-light">
-    <div class="container min-vh-100 d-flex justify-content-center align-items-center">
-        <div class="text-center">
-            <h1 class="display-1 fw-bold text-primary">404</h1>
-            <h2>Oops! Page Not Found</h2>
-            <p class="text-muted">The page you are looking for does not exist.</p>
-            <a href="{{ route('home') }}" class="btn btn-primary">
-                Back to Home
-            </a>
+
+<x-layout title="403 - Access Forbidden">
+
+    <div class="container py-5">
+        <div class="row justify-content-center">
+            <div class="col-lg-7">
+
+                <div class="bg-white rounded-4 shadow-sm text-center p-5">
+
+                    <i class="bi bi-shield-lock text-danger"
+                       style="font-size: 75px;"></i>
+
+                    <h1 class="display-1 fw-bold text-dark mt-3">
+                        403
+                    </h1>
+
+                    <h3 class="fw-bold mb-3">
+                        Access Forbidden
+                    </h3>
+
+                    <p class="text-muted mb-4">
+                        Sorry! You don't have permission to access
+                        this page.
+                    </p>
+
+                    <a href="{{ route('home') }}"
+                       class="btn btn-primary px-4">
+                        <i class="bi bi-house me-2"></i>
+                        Back to Home
+                    </a>
+
+                </div>
+
+            </div>
         </div>
     </div>
-</body>
-</html>
+
+</x-layout>

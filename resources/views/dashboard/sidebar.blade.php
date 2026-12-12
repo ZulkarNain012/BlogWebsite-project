@@ -11,7 +11,7 @@
         <small class="text-secondary">Management Panel</small>
     </div>
 
-    {{-- Navigation --}}
+    {{-- Navigation Heading --}}
     <div class="mb-2">
         <small class="text-secondary text-uppercase fw-semibold">
             Main Menu
@@ -20,14 +20,47 @@
 
     <ul class="nav nav-pills flex-column gap-2">
 
-        <li class="nav-item">
-            <a href="{{ route('products.index') }}"
-               class="nav-link text-white {{ request()->routeIs('products.*') ? 'active' : '' }}">
+        {{-- Admin Only Menus --}}
+        @can('admin-access')
 
-                <i class="bi bi-box-seam me-2"></i>
-                Products
-            </a>
-        </li>
+            <li class="nav-item">
+                <a href="{{ route('products.index') }}"
+                   class="nav-link text-white {{ request()->routeIs('products.*') ? 'active' : '' }}">
+                    <i class="bi bi-box-seam me-2"></i>
+                    Products
+                </a>
+            </li>
+
+            <li class="nav-item">
+                <a href="{{ route('categories.index') }}"
+                   class="nav-link text-white {{ request()->routeIs('categories.*') ? 'active' : '' }}">
+                    <i class="bi bi-tags me-2"></i>
+                    Categories
+                </a>
+            </li>
+
+            <li class="nav-item">
+                <a href="{{ route('tags.index') }}"
+                   class="nav-link text-white {{ request()->routeIs('tags.*') ? 'active' : '' }}">
+                    <i class="bi bi-tags me-2"></i>
+                    Tags
+                </a>
+            </li>
+
+        @endcan
+
+        {{-- Admin + Author Menus --}}
+        @can('dashboard-access')
+
+            <li class="nav-item">
+                <a href="{{ route('posts.index') }}"
+                   class="nav-link text-white {{ request()->routeIs('posts.*') ? 'active' : '' }}">
+                    <i class="bi bi-file-earmark-text me-2"></i>
+                    Posts
+                </a>
+            </li>
+
+        @endcan
 
     </ul>
 

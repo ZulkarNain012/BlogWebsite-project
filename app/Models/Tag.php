@@ -11,4 +11,13 @@ class Tag extends Model
     {
         return $this->belongsToMany(Product::class);
     }
+
+    public function posts(): BelongsToMany
+    {
+        return $this->belongsToMany(Post::class);
+    }
+
+    protected $fillable = [
+    'name',
+    ];
 }

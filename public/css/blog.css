@@ -1,0 +1,247 @@
+
+/* =========================================
+   BLOG WEBSITE - GLOBAL THEME
+========================================= */
+
+body {
+    background-color: #f4f6fa !important;
+    color: #172033;
+    font-family: Arial, sans-serif;
+}
+
+/* =========================================
+   NAVBAR
+========================================= */
+
+.main-navbar {
+    background-color: #14213d !important;
+    padding: 15px 0;
+}
+
+.main-navbar .navbar-brand {
+    color: #ffffff;
+    font-size: 23px;
+    font-weight: 700;
+}
+
+.main-navbar .nav-link {
+    color: #cbd5e1 !important;
+    margin: 0 8px;
+    transition: color 0.2s ease;
+}
+
+.main-navbar .nav-link:hover,
+.main-navbar .nav-link.active {
+    color: #ffffff !important;
+}
+
+/* =========================================
+   HOME HERO SECTION
+========================================= */
+
+.home-hero {
+    background: linear-gradient(120deg, #14213d, #1d4ed8);
+    color: #ffffff;
+    border-radius: 18px;
+    padding: 55px;
+    box-shadow: 0 12px 30px rgba(20, 33, 61, 0.12);
+}
+
+.hero-badge {
+    display: inline-block;
+    background: rgba(255, 255, 255, 0.15);
+    color: #bfdbfe;
+    padding: 8px 14px;
+    border-radius: 30px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.hero-title {
+    color: #ffffff;
+    font-size: clamp(30px, 4vw, 44px);
+    line-height: 1.2;
+    font-weight: 750;
+}
+
+.hero-description {
+    color: #dbeafe;
+    font-size: 17px;
+    line-height: 1.8;
+}
+
+.hero-icon {
+    font-size: 105px;
+    color: #93c5fd;
+}
+
+/* =========================================
+   LATEST POSTS SECTION
+========================================= */
+
+.section-title {
+    color: #172033;
+    font-size: 28px;
+    font-weight: 750;
+}
+
+.section-subtitle {
+    color: #64748b;
+    font-size: 14px;
+}
+
+.post-count {
+    background: #14213d;
+    color: #ffffff;
+    padding: 9px 16px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+/* =========================================
+   POST CARD
+========================================= */
+
+.post-card {
+    background: #ffffff;
+    border: 1px solid #e8edf5;
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 4px 18px rgba(20, 33, 61, 0.05);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.post-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 28px rgba(20, 33, 61, 0.12);
+}
+
+.post-image-wrapper {
+    height: 230px;
+    overflow: hidden;
+    background: #e9eef7;
+}
+
+.post-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.4s ease;
+}
+
+.post-card:hover .post-image {
+    transform: scale(1.05);
+}
+
+.post-image-placeholder {
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #64748b;
+    font-size: 55px;
+}
+
+/* Category */
+
+.post-category {
+    display: inline-block;
+    background: #eaf1ff;
+    color: #2457b2;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 6px 12px;
+    border-radius: 20px;
+}
+
+/* Post Content */
+
+.post-title {
+    color: #172033;
+    font-size: 19px;
+    font-weight: 700;
+    line-height: 1.4;
+    margin-bottom: 12px;
+}
+
+.post-description {
+    color: #64748b;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+/* Tags */
+
+.post-tag {
+    display: inline-block;
+    color: #475569;
+    background: #f1f5f9;
+    padding: 5px 9px;
+    border-radius: 5px;
+    font-size: 12px;
+    margin: 2px;
+}
+
+/* Author and Date */
+
+.post-meta {
+    border-top: 1px solid #edf0f5;
+    padding-top: 15px;
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    color: #64748b;
+    font-size: 12px;
+}
+
+/* =========================================
+   EMPTY POSTS
+========================================= */
+
+.empty-posts {
+    background: #ffffff;
+    border-radius: 14px;
+    box-shadow: 0 4px 18px rgba(20, 33, 61, 0.06);
+}
+
+.empty-posts-icon {
+    font-size: 55px;
+    color: #94a3b8;
+}
+
+/* =========================================
+   RESPONSIVE DESIGN
+========================================= */
+
+@media (max-width: 767px) {
+
+    .home-hero {
+        padding: 30px 22px;
+    }
+
+    .hero-icon {
+        font-size: 65px;
+    }
+
+    .hero-title {
+        font-size: 30px;
+    }
+
+    .post-image-wrapper {
+        height: 200px;
+    }
+    
+    .post-card-link {
+    display: block;
+    height: 100%;
+    text-decoration: none;
+    color: inherit;
+    }
+
+.post-card-link:hover {
+    color: inherit;
+}
+}

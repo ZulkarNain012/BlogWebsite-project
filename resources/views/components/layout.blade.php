@@ -95,7 +95,7 @@
                         <li class="nav-item">
                             <span class="nav-link">
                                 <i class="bi bi-person-circle"></i>
-                                {{ Auth::user()->name }}
+                                <!-- {{ Auth::user()->name }} -->
                             </span>
                         </li>
 

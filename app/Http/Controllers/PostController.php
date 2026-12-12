@@ -69,12 +69,14 @@ class PostController extends Controller
 
     public function create()
     {
-         $this->authorize('create', Post::class);
+
+        $this->authorize('create', Post::class);
         $categories = Category::all();
         $tags = Tag::all();
 
         return view('dashboard.posts.create', compact('categories', 'tags'));
     }
+
 
     /**
      * Store a newly created resource in storage.

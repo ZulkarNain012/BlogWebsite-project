@@ -1,14 +1,15 @@
 
-<aside class="bg-dark text-white p-3 flex-shrink-0 position-sticky top-0"
-       style="width:250px; height:100vh;">
+
+<aside class="blog-sidebar bg-dark text-white p-3 flex-shrink-0 position-sticky top-0" style="width:250px; height:100vh; min-height:100vh; position:sticky;">
+
 
     {{-- Brand --}}
     <div class="mb-4 pb-3 border-bottom border-secondary">
-        <h4 class="mb-0 fw-bold">
+       <h4 class="mb-0 fw-bold text-white">
             <i class="bi bi-box-seam me-2 text-primary"></i>
             BlogWebsite
         </h4>
-        <small class="text-secondary">Management Panel</small>
+        <small class="text-white-50">Management Panel</small>
     </div>
 
     {{-- Navigation Heading --}}
@@ -20,12 +21,11 @@
 
     <ul class="nav nav-pills flex-column gap-2">
 
-        {{-- Admin Only Menus --}}
         @can('admin-access')
 
             <li class="nav-item">
                 <a href="{{ route('products.index') }}"
-                   class="nav-link text-white {{ request()->routeIs('products.*') ? 'active' : '' }}">
+                   class="nav-link sidebar-link {{ request()->routeIs('products.*') ? 'active' : '' }}">
                     <i class="bi bi-box-seam me-2"></i>
                     Products
                 </a>
@@ -33,7 +33,7 @@
 
             <li class="nav-item">
                 <a href="{{ route('categories.index') }}"
-                   class="nav-link text-white {{ request()->routeIs('categories.*') ? 'active' : '' }}">
+                   class="nav-link sidebar-link {{ request()->routeIs('categories.*') ? 'active' : '' }}">
                     <i class="bi bi-tags me-2"></i>
                     Categories
                 </a>
@@ -41,7 +41,7 @@
 
             <li class="nav-item">
                 <a href="{{ route('tags.index') }}"
-                   class="nav-link text-white {{ request()->routeIs('tags.*') ? 'active' : '' }}">
+                   class="nav-link sidebar-link {{ request()->routeIs('tags.*') ? 'active' : '' }}">
                     <i class="bi bi-tags me-2"></i>
                     Tags
                 </a>
@@ -49,12 +49,11 @@
 
         @endcan
 
-        {{-- Admin + Author Menus --}}
         @can('dashboard-access')
 
             <li class="nav-item">
                 <a href="{{ route('posts.index') }}"
-                   class="nav-link text-white {{ request()->routeIs('posts.*') ? 'active' : '' }}">
+                   class="nav-link sidebar-link {{ request()->routeIs('posts.*') ? 'active' : '' }}">
                     <i class="bi bi-file-earmark-text me-2"></i>
                     Posts
                 </a>
@@ -65,7 +64,7 @@
     </ul>
 
     {{-- User Information --}}
-    <div class="position-absolute bottom-0 start-0 w-100 p-3">
+    <div class="sidebar-user position-absolute bottom-0 start-0 w-100 p-3">
 
         <hr class="border-secondary">
 

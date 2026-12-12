@@ -15,7 +15,7 @@
             {{-- User Info --}}
             <div class="text-end">
                 <div class="fw-semibold">
-                    {{ auth()->user()->name }}
+                    <!-- {{ auth()->user()->name }} -->
                 </div>
                 <small class="text-muted text-capitalize">
                     {{ auth()->user()->role }}

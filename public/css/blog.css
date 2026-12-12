@@ -233,7 +233,7 @@ body {
     .post-image-wrapper {
         height: 200px;
     }
-    
+
     .post-card-link {
     display: block;
     height: 100%;
@@ -244,4 +244,68 @@ body {
 .post-card-link:hover {
     color: inherit;
 }
+
+
+
+
+/* Sidebar */
+.blog-sidebar {
+    width: 250px;
+    height: 100vh;
+    min-height: 100vh;
+    flex-shrink: 0;
+}
+
+/* Sidebar Links */
+.blog-sidebar .sidebar-link {
+    color: #fff;
+    border-radius: 8px;
+    padding: 10px 14px;
+    transition: all 0.25s ease-in-out;
+}
+
+/* Hover */
+.blog-sidebar .sidebar-link:hover {
+    background-color: #495057;
+    color: #fff;
+    transform: translateX(4px);
+}
+
+/* Icon */
+.blog-sidebar .sidebar-link i {
+    display: inline-block;
+    transition: transform 0.25s ease;
+}
+
+.blog-sidebar .sidebar-link:hover i {
+    transform: scale(1.12);
+}
+
+/* Active */
+.blog-sidebar .sidebar-link.active {
+    background-color: #0d6efd;
+    color: #fff;
+}
+
+
+
+/* Sidebar Brand Styling */
+.blog-sidebar h4 {
+    color: #ffffff !important;
+}
+
+.blog-sidebar h4 i {
+    color: #0d6efd !important;
+}
+
+.blog-sidebar small {
+    color: #adb5bd;
+}
+
+/* Brand Divider */
+.blog-sidebar .border-bottom {
+    border-color: #6c757d !important;
+}
+
+
 }
